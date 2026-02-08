@@ -11,6 +11,7 @@ import { ProjectsGallery, ProjectsSidebar } from "@/components/modules/projects-
 import { LogbookFeed } from "@/components/modules/logbook-feed";
 import { AboutMe } from "@/components/modules/about-me";
 import { Settings } from "@/components/modules/settings";
+import { GithubStats } from "@/components/modules/github-stats";
 import { BookOpen, Activity, AlertTriangle } from "lucide-react";
 
 function App() {
@@ -61,12 +62,7 @@ function App() {
              </div>
          </div>;
       case "github": // New Source
-          return <div className="h-full flex flex-col items-center justify-center p-10 text-center">
-            <h2 className="text-3xl font-bold mb-4 tracking-tighter">Source Code</h2>
-             <p className="text-neutral-400 font-light max-w-md border border-white/10 bg-white/5 p-4 rounded-xl backdrop-blur-sm">
-               Connecting to GitHub repository via secure uplink...
-             </p>
-         </div>;
+          return <GithubStats />;
       case "assistant": // Renamed Terminal (Chat)
       case "terminal":  // Keep terminal ID for now as alias
         return <ChatInterface />;

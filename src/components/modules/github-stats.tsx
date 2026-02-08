@@ -1,6 +1,6 @@
 import { useAction } from "convex/react";
 import { useEffect, useState } from "react";
-import ActivityCalendar from "react-activity-calendar";
+import { ActivityCalendar } from "react-activity-calendar";
 import { api } from "../../../convex/_generated/api";
 
 export function GithubStats() {

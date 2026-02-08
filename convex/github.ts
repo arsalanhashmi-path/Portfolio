@@ -1,9 +1,11 @@
 import { action } from "./_generated/server";
 import { v } from "convex/values";
 
+declare const process: any;
+
 export const getStats = action({
   args: { username: v.string() },
-  handler: async (ctx, args) => {
+  handler: async (_ctx, args) => {
     const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
     if (!GITHUB_TOKEN) {
