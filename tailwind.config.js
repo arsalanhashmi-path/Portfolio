@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "#fafafa", // Off-White
-        graphite: "#fafafa",
-        border: "rgba(0, 0, 0, 0.08)", 
-        primary: "#000000", // Black
+        background: "#0a0a0a", // Dark Grey/Black
+        graphite: "#202020",
+        border: "rgba(255, 255, 255, 0.08)", 
+        primary: "#ffffff", // White
         "electric-blue": "#007AFF", // System Blue
         accent: "#007AFF",
       },

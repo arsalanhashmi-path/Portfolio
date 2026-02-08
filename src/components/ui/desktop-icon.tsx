@@ -21,13 +21,13 @@ export const DesktopIcon = ({ label, icon, selected, onClick, onDoubleClick, cla
       )}
     >
       <div className={cn(
-        "w-16 h-16 flex items-center justify-center rounded-lg shadow-sm drop-shadow-md",
+        "w-16 h-16 flex items-center justify-center rounded-lg",
         selected ? "opacity-100" : "opacity-90 group-hover:opacity-100"
       )}>
-        <img src={icon} alt={label} className="w-full h-full object-contain drop-shadow-md" />
+        <img src={icon} alt={label} className="w-full h-full object-contain" />
       </div>
       <span className={cn(
-        "text-xs text-foreground font-medium text-center leading-tight drop-shadow-md px-1 rounded transition-colors",
+        "text-xs text-foreground font-medium text-center leading-tight px-1 rounded transition-colors",
         selected ? "bg-primary text-primary-foreground" : ""
       )}>
         {label}
@@ -42,10 +42,7 @@ interface DesktopIconsProps {
 
 export const DesktopIcons = ({ onLaunch }: DesktopIconsProps) => {
   const icons = [
-    { id: "projects", label: "Shipments", icon: "/icons/folder.png" },
-    { id: "github", label: "Source", icon: "/icons/github.png" },
-    { id: "files", label: "Files", icon: "/icons/document.png" },
-    { id: "profile", label: "Profile", icon: "/icons/profile.png" },
+    { id: "resume", label: "Resume", icon: "/icons/document.png" },
   ];
 
   return (

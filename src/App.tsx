@@ -4,14 +4,14 @@ import { AppWindow } from "@/components/ui/window";
 import { DesktopIcons } from "@/components/ui/desktop-icon";
 import { MobileLayout } from "@/components/layout/mobile-layout";
 import { Topbar } from "@/components/layout/topbar";
-import { CommandPalette } from "@/components/layout/command-palette";
 import { Spotlight } from "@/components/layout/spotlight";
-import { ChatInterface } from "@/components/modules/chat-interface";
-import { ProjectsGallery, ProjectsSidebar } from "@/components/modules/projects-gallery";
+import { AssistantLayout } from "@/components/modules/assistant-layout";
+import { ProjectsGallery } from "@/components/modules/projects-gallery";
 import { LogbookFeed } from "@/components/modules/logbook-feed";
 import { AboutMe } from "@/components/modules/about-me";
 import { Settings } from "@/components/modules/settings";
 import { GithubStats } from "@/components/modules/github-stats";
+import { ResumeViewer } from "@/components/modules/resume-viewer";
 import { BookOpen, Activity, AlertTriangle } from "lucide-react";
 
 function App() {
@@ -20,13 +20,13 @@ function App() {
   const modules = [
     { id: "terminal", icon: <img src="/icons/terminal.png" alt="Terminal" className="w-full h-full object-contain" />, label: "Terminal" },
     { id: "assistant", icon: <img src="/icons/chat.png" alt="Assistant" className="w-full h-full object-contain" />, label: "Assistant" },
-    { id: "projects", icon: <img src="/icons/folder.png" alt="Shipments" className="w-full h-full object-contain" />, label: "Shipments" },
+    { id: "projects", icon: <img src="/icons/folder.png" alt="Deployments" className="w-full h-full object-contain" />, label: "Deployments" },
     { id: "research", icon: <img src="/icons/research.png" alt="Lab" className="w-full h-full object-contain" />, label: "Lab" },
     { id: "logbook", icon: <img src="/icons/notes.png" alt="Notes" className="w-full h-full object-contain" />, label: "Notes" },
     { id: "photos", icon: <img src="/icons/photos.png" alt="Photos" className="w-full h-full object-contain" />, label: "Photos" },
     { id: "timeline", icon: <img src="/icons/timeline.png" alt="Time Machine" className="w-full h-full object-contain" />, label: "Time Machine" },
     { id: "metrics", icon: <img src="/icons/quant.png" alt="Metrics" className="w-full h-full object-contain" />, label: "Metrics" },
-    { id: "github", icon: <img src="/icons/github.png" alt="Source" className="w-full h-full object-contain" />, label: "Source" },
+    { id: "github", icon: <img src="/icons/github.png" alt="GitHub" className="w-full h-full object-contain" />, label: "GitHub" },
     { id: "profile", icon: <img src="/icons/profile.png" alt="Profile" className="w-full h-full object-contain" />, label: "Profile" },
     { id: "settings", icon: <img src="/icons/settings.png" alt="Settings" className="w-full h-full object-contain" />, label: "System" },
   ];
@@ -63,9 +63,11 @@ function App() {
          </div>;
       case "github": // New Source
           return <GithubStats />;
+      case "resume":
+          return <ResumeViewer />;
       case "assistant": // Renamed Terminal (Chat)
       case "terminal":  // Keep terminal ID for now as alias
-        return <ChatInterface />;
+        return <AssistantLayout />;
       case "lab": // New Lab (Research)
       case "research":
         return (
@@ -120,7 +122,6 @@ function App() {
 
       {/* OS UI Layer */}
       <Topbar />
-      <CommandPalette />
       <Spotlight onLaunch={setActiveModule} />
 
       {/* Desktop Icons */}
@@ -159,7 +160,6 @@ function App() {
         onClose={() => setActiveModule(null)}
         title={activeModule ? modules.find(m => m.id === activeModule)?.label || "System Window" : "System Window"}
         sidebar={
-            activeModule === "projects" ? <ProjectsSidebar /> :
             activeModule === "research" ? (
                 <nav className="p-2 space-y-1">
                     <div className="text-xs font-bold text-neutral-500 uppercase tracking-wider px-2 py-1 mb-1">Library</div>
@@ -169,6 +169,7 @@ function App() {
                 </nav>
             ) : undefined
         }
+
       >
         {activeModule && renderContent(activeModule)}
       </AppWindow>

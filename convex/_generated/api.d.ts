@@ -8,7 +8,13 @@
  * @module
  */
 
+import type * as chat from "../chat.js";
+import type * as contact from "../contact.js";
 import type * as github from "../github.js";
+import type * as helpers from "../helpers.js";
+import type * as ingest from "../ingest.js";
+import type * as resume from "../resume.js";
+import type * as temp_github from "../temp_github.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +23,13 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  chat: typeof chat;
+  contact: typeof contact;
   github: typeof github;
+  helpers: typeof helpers;
+  ingest: typeof ingest;
+  resume: typeof resume;
+  temp_github: typeof temp_github;
 }>;
 
 /**
