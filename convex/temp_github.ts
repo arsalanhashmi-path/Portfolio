@@ -6,7 +6,7 @@ declare const process: any;
 
 export const getRepoDetails = action({
   args: { username: v.optional(v.string()) },
-  handler: async (ctx, args) => {
+  handler: async (_ctx, args) => {
     const username = args.username || "arsalanhashmi-path";
     const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
